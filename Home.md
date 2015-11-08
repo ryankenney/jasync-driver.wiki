@@ -9,7 +9,19 @@ A Quick jasync-driver Example
 --------------------
 
 With jasync-driver, we can define the logic block as if everything is synchronous.
-For example, this models the logic above:
+For example, given this logic involving asynchronous actions:
+
+* On User Click
+	* Read User Permissions
+	* If User Has "edit" Permissions
+		* Prompt User for New Value
+		* Store New Value
+		* If Store Fails
+			* Notify User of Failure
+	* If User Does Not Have "edit" Permissions
+		* Notify User of Permissions Issue
+
+We can write this code:
 
 ```java
 	final JasyncDriver driver = new JasyncDriver();
