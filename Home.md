@@ -39,4 +39,4 @@ We can write this code:
 		}
 	});
 ```
-For more information, see the side menu.
+Seems like magic right? See the side menu for more information.
