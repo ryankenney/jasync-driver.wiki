@@ -1,12 +1,11 @@
-Critical Rules of the Road
+Two Rules to Never Violate
 --------------------
 
 * **Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks**
-	* ...
 * **Don't use try/catch in the AsyncDriver body**
-	* ...
 
-### Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks
+Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks
+-------------------
 
 Here is an example of what not to do (see comments):
 
@@ -36,13 +35,12 @@ Here is an example of what not to do (see comments):
 		});
 ```
 
-jasync-driver can only function properly if all access to variables outside of the **method scope** is wrapped by
-AsyncTask/SyncTask and executed by driver.execute(Task).
+jasync-driver can only function properly if all access to variables outside of the **method scope** is wrapped by AsyncTask/SyncTask and executed by driver.execute(Task).
 
+Never use try/catch around AsyncTask/SyncTask executions within the JasyncDriver body
+-------------------
 
-### Don't use try/catch in the JasyncDriver body
-
-Never use try/catch blocks to cature exceptions escaping from AsyncTask/SyncTask. jasync-driver uses exceptions (Error)
+Never use try/catch blocks to capture exceptions escaping from AsyncTask/SyncTask. jasync-driver uses exceptions (Error)
 to interrupt execution when waiting for a response from an asynchronus action, so they need to be able to leak
 out of the DriverBody.
 
@@ -52,9 +50,9 @@ Here is an example of what not to do:
 		final JasyncDriver driver = new JasyncDriver();
 		driver.execute(new DriverBody() {
 			public void run() {
-				// ERROR: Do not use try/catch blocks within the DriveBody.
-				// Instead, incorporate try/catch logic into the body of one or
-				// more AsyncTask/SyncTax.
+				// ERROR: Do not use try/catch blocks within the DriverBody.
+				// Instead, incorporate the try/catch logic into the body of one or
+				// more AsyncTask/SyncTask.
 				try {
 					driver.execute(readUserPermissions, user);
 				} catch (Exception e) {
@@ -64,23 +62,7 @@ Here is an example of what not to do:
 		});
 ```
 
-Here's a fixed version of that code:
-
-```java
-		final JasyncDriver driver = new JasyncDriver();
-		driver.execute(new DriverBody() {
-			public void run() {
-				// NOTE: Now now exception handling here,
-				// but instead it is inside of readUserPermissions
-				driver.execute(readUserPermissions, user);
-				if (driver.execute(getLastRequestFailed)) {
-					driver.execute(notifyUserOfReadError);
-				}
-			}
-		});
-```
-
-And here's a more complete version of the fix, which shows the exception handling inside of the AsyncTask
+Here's a fixed version of that code, which shows the exception handling inside of the AsyncTask
 (see comments):
 
 ```java
