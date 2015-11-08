@@ -3,27 +3,6 @@ followed by the conditional logic that drives the whole thing. Note that the con
 logic looks like no asynchronous actions are involved.
 
 ```java
-	/* ===== The main driver logic ===== */ 
-	
-	final JasyncDriver driver = new JasyncDriver();
-	driver.execute(new DriverBody() {
-		public void run() {
-			Permissions permissions = driver.execute(readUserPermissions, user);
-			if (!driver.execute(hasEditPermission, permissions)) {
-				driver.execute(notifyPermissionsError);
-			} else {
-				String userInput = driver.execute(promptUserForNewValue);
-				Status storeStatus = driver.execute(updateStoredValue, userInput);
-				if (storeStatus != Status.OK) {
-					driver.execute(notifyStoreError);
-				}
-			}
-		}
-	});
-}
-```
-
-```java
 /* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
 
 public void onUserClick() {
