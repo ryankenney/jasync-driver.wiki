@@ -5,7 +5,7 @@ jasync-driver
 
 No dependencies. 100% pure Java. Works with GWT. Tastes great. Less filling.
 
-A Quick jasync-driver Example
+A Quick Example
 --------------------
 
 With jasync-driver, we can define the logic block as if everything is synchronous.
