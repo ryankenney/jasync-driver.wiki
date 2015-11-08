@@ -1,4 +1,4 @@
-Two Rules to Never Violate
+Critical Rules
 --------------------
 
 * [Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks](#wrap-all-readswrites-of-non-local-data-in-asynctaskssynctasks)
