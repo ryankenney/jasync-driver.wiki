@@ -1,6 +1,6 @@
 Here is an example that includes all actions wrapped in AsyncTask/SyncTask objects
 followed by the conditional logic that drives the whole thing. Note that the conditional
-logic looks like no asynchronous actions are involved.
+logic looks and feels like no asynchronous actions are involved.
 
 ```java
 /* ===== Supporting types used by the example ===== */ 
