@@ -12,6 +12,8 @@
 
 [Maven](Maven)
 
+[Javadoc](http://ryankenney.github.io/jasync-driver/)
+
 [Source](https://github.com/ryankenney/jasync-driver/)
 
 [Build Server](https://travis-ci.org/ryankenney/jasync-driver)
