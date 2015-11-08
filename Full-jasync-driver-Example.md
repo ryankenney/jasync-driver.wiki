@@ -1,0 +1,99 @@
+Here is an example that includes all actions wrapped in AsyncTask/SyncTask objects
+followed by the conditional logic that drives the whole thing. Note that the conditional
+logic looks like no asynchronous actions are involved.
+
+```java
+	/* ===== The main driver logic ===== */ 
+	
+	final JasyncDriver driver = new JasyncDriver();
+	driver.execute(new DriverBody() {
+		public void run() {
+			Permissions permissions = driver.execute(readUserPermissions, user);
+			if (!driver.execute(hasEditPermission, permissions)) {
+				driver.execute(notifyPermissionsError);
+			} else {
+				String userInput = driver.execute(promptUserForNewValue);
+				Status storeStatus = driver.execute(updateStoredValue, userInput);
+				if (storeStatus != Status.OK) {
+					driver.execute(notifyStoreError);
+				}
+			}
+		}
+	});
+}
+```
+
+```java
+/* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
+
+public void onUserClick() {
+	
+	final AsyncTask<User,Permissions> readUserPermissions = new AsyncTask<User,Permissions>() {
+		public void run(final User user, final ResultHandler<Permissions> resultHandler) {
+			webServer.readUserPermissions(user, new ReturnCallback<Permissions> () {
+				public void handleResult(Permissions result) {
+					resultHandler.reportComplete(result);
+				}
+			});
+		}
+	};
+
+	final SyncTask<Permissions,Boolean> hasEditPermission = new SyncTask<Permissions,Boolean>() {
+		public Boolean run(Permissions permissions) {
+			return permissions.permissions.contains("edit");
+		}
+	};
+
+	final SyncTask<Void,Void> notifyPermissionsError = new SyncTask<Void,Void>() {
+		public Void run(Void arg) {
+			userInterface.showError("User does not have edit permission");
+			return null;
+		}
+	};
+
+	final AsyncTask<Void,String> promptUserForNewValue = new AsyncTask<Void,String>() {
+		public void run(final Void  arg, final ResultHandler<String> resultHandler) {
+			userInterface.promptForNewValue(new ReturnCallback<String> () {
+				public void handleResult(String result) {
+					resultHandler.reportComplete(result);
+				}
+			});
+		}
+	};
+
+	final AsyncTask<String,Status> updateStoredValue = new AsyncTask<String,Status>() {
+		public void run(final String value, final ResultHandler<Status> resultHandler) {
+			webServer.storeValue(value, new ReturnCallback<Status> () {
+				public void handleResult(Status result) {
+					resultHandler.reportComplete(result);
+				}
+			});
+		}
+	};
+
+	final SyncTask<Void,Void> notifyStoreError = new SyncTask<Void,Void>() {
+		public Void run(Void arg) {
+			userInterface.showError("Store action failed");
+			return null;
+		}
+	};
+
+	/* ===== The main driver logic ===== */ 
+	
+	final JasyncDriver driver = new JasyncDriver();
+	driver.execute(new DriverBody() {
+		public void run() {
+			Permissions permissions = driver.execute(readUserPermissions, user);
+			if (!driver.execute(hasEditPermission, permissions)) {
+				driver.execute(notifyPermissionsError);
+			} else {
+				String userInput = driver.execute(promptUserForNewValue);
+				Status storeStatus = driver.execute(updateStoredValue, userInput);
+				if (storeStatus != Status.OK) {
+					driver.execute(notifyStoreError);
+				}
+			}
+		}
+	});
+}
+```
