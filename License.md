@@ -1,6 +1,3 @@
-License
-==========
-
 ```
 Copyright [2015] [Ryan Kenney]
 
