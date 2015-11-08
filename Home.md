@@ -1,7 +1,7 @@
 jasync-driver
 ====================
 
-**Treat asynchronous Java actions as synchronous. Don't just chain actions together, write standard declarative logic without callbacks!**
+**Treat asynchronous Java actions as synchronous. Don't just chain actions together, write standard declarative conditional logic, with callbacks abstracted out!**
 
 No dependencies. 100% pure Java. Works with GWT. Tastes great. Less filling.
 
