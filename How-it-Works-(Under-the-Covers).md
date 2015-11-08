@@ -16,7 +16,7 @@ Here is the the basic internal execution of jasync-executor:
 The net effect is that thet DriverBody is potentially run many, many times,
 but the AsyncTasks/SyncTasks are each run only once (or run as many times as they appear in the DriverBody--they can be reused).
 
-An Example of Internal Execution
+Example of Internal Execution
 --------------------
 
 Here is a modified code example that includes logging to demonstration order of execution:
