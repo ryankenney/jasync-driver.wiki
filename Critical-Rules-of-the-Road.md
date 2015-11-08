@@ -1,8 +1,8 @@
 Two Rules to Never Violate
 --------------------
 
-* **Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks**
-* **Don't use try/catch in the AsyncDriver body**
+* [Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks]()
+* [In general, don't use try/catch in the AsyncDriver body]()
 
 Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks
 -------------------
