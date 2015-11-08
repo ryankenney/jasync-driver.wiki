@@ -40,7 +40,7 @@ jasync-driver can only function properly if all access to variables outside of t
 Never use try/catch around AsyncTask/SyncTask executions within the JasyncDriver body
 -------------------
 
-Never use try/catch blocks to capture exceptions escaping from AsyncTask/SyncTask. jasync-driver uses exceptions (Error)
+Never use try/catch blocks to around the execution of AsyncTask/SyncTask. Instead, do any exception handling within the body of the AsyncTask/SyncTask. jasync-driver uses exceptions (Error)
 to interrupt execution when waiting for a response from an asynchronus action, so they need to be able to leak
 out of the DriverBody.
 
