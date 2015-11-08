@@ -4,7 +4,7 @@
 
 [Critical Rules of the Road](Critical Rules of the Road)
 
-[How it Works](How it Works)
+[How it Works (Under the Covers)](How it Works (Under the Covers))
 
 [FAQ](FAQ)
 
