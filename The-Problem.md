@@ -60,7 +60,7 @@ Because many of these actions are asynchronous (they require a server or user re
 
 Where did that nice little block of conditional logic go? It got smeared across all of the callback methods necesssary to string the asynchronous actions together.
 
-jasync-driver Example
+The jasync-driver Solution
 --------------------
 
 With jasync-driver, we can define the logic block as if everything is synchronous.
@@ -83,3 +83,4 @@ For example, this models the logic above:
 		}
 	});
 ```
+See the side panel for more information.
