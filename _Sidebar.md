@@ -1,4 +1,4 @@
-[The Problem](https://github.com/ryankenney/jasync-driver/blob/master/README.md#the-problem)
+[The Problem](The Problem)
 
 [Full jasync-driver Example](Full jasync-driver Example)
 
