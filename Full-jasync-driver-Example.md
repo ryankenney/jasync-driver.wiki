@@ -3,6 +3,40 @@ followed by the conditional logic that drives the whole thing. Note that the con
 logic looks like no asynchronous actions are involved.
 
 ```java
+/* ===== Supporting types used by the example ===== */ 
+
+static interface User {
+	public String getName();
+}
+
+static class Permissions {
+	public List<String> permissions = new ArrayList<>();
+}
+
+static interface WebServer {
+	public void readUserPermissions(User  user, ReturnCallback<Permissions> permission);
+
+	public void storeValue(String value,  ReturnCallback<Status> returnCallback);
+}
+
+static interface UserInterface {
+	public void showError(String message);
+	public void promptForNewValue(ReturnCallback<String> returnCallback);
+}
+
+static interface ReturnCallback<R> {
+	public void handleResult(R result);
+}
+
+static enum Status {
+	OK,
+	FAILURE
+}
+
+WebServer webServer;
+UserInterface userInterface;
+User user;
+
 /* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
 
 public void onUserClick() {
