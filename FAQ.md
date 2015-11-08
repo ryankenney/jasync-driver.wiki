@@ -24,5 +24,6 @@ Yes. The DriverBody retains no state of it's own.
 
 ### Can you reuse a JasyncDriver instance?
 
-Sort of. The JasyncDriver resets internal state when the DriverBody terminates cleanly.
+Sort of. The JasyncDriver resets internal state when the DriverBody terminates cleanly,
+but there's no strong reason to keep a reference to this object around to be reused.
 
