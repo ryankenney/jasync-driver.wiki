@@ -2,8 +2,12 @@
 
 [Full jasync-driver Example](Full jasync-driver Example)
 
-[Critical Rules of the Road](#critical-rules-of-the-road)
+[Critical Rules of the Road](Critical Rules of the Road)
 
-[How it Works](#how-it-works)
+[How it Works](How it Works)
 
-[FAQ](#faq)
+[FAQ](FAQ)
+
+[License](License)
+
+[Build Server](https://travis-ci.org/ryankenney/jasync-driver)
