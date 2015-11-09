@@ -124,7 +124,7 @@ public void onUserClick(final Runnable onComplete) {
 	});
 }
 ```
-And here's the resulting output of the sample code:
+And here's the resulting output:
 
 ```
 Launching DriverBody
