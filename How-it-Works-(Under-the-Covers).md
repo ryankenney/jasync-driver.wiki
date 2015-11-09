@@ -153,3 +153,5 @@ Value of storeStatus: FAILURE
 == Executing [notifyStoreError]  ==
 [UI] Notify User: Store action failed!
 ```
+
+If you want to play with this example in a debugger, checkout the code and see info.ryankenney.jasync_driver.example.Demos.demoWithLogging().
