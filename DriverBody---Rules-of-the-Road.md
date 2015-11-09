@@ -8,9 +8,9 @@ Ensure that DriverBody is stable as it is executed after each AsyncTask returns
 -------------------
 
 Behind the scenes, DriverBody.run() is executed several times for each execution of JasyncDriver.execute() (see [How it Works](How it Works (Under the Covers)) for more info).
-Because of this, the conditional logic within the DriverBody must remain stable while the sofware waits for asynchrnous responses.
-If the logic depends upon variables that could change during the wait, there's a chance the execution
-order could change within DriverBody, causing an unexpected result. JasyncDriver does have some internal detection for these situations, but it's primarily up to you to avoid them.
+Because of this, the conditional logic within the DriverBody must remain stable while the software waits for asynchronous responses.
+If the logic depends upon variables that change during the wait, the execution
+order within DriverBody may change, causing an unexpected result. JasyncDriver does have some internal detection for these situations, but it's primarily up to you to avoid them.
 
 The simplest solution is to enforce a more direct rule: **Never access (read/write) any mutable variables except those in the
 method scope of DriverBody, or in the method scope of the parent method (since DriverBody is usually an anonymous class)**.
@@ -50,7 +50,7 @@ Never use try/catch around AsyncTask/SyncTask executions within the JasyncDriver
 -------------------
 
 Never use try/catch blocks to around the execution of AsyncTask/SyncTask. Instead, do any exception handling within the body of the AsyncTask/SyncTask. jasync-driver uses exceptions (Error)
-to interrupt execution when waiting for a response from an asynchronus action, so they need to be able to leak
+to interrupt execution when waiting for a response from an asynchronous action, so they need to be able to leak
 out of the DriverBody.
 
 Here is an example of what not to do:
