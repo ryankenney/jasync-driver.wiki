@@ -7,7 +7,7 @@ Here are the two critical rules when implementing DriverBody:
 Ensure that DriverBody is stable as it is executed after each AsyncTask returns
 -------------------
 
-Behind the scenes, DriverBody.run() is executed several times for each execution of JasyncDriver.execute().
+Behind the scenes, DriverBody.run() is executed several times for each execution of JasyncDriver.execute(). (See [How it Works](How it Works (Under the Covers)) for more info.)
 Because of this, the conditional logic within the DriverBody must remain stable while the sofware waits for asynchrnous responses.
 If the logic depends upon variables that could change during the wait, there's a chance the execution
 order could change within DriverBody, causing an unexpected result. JasyncDriver does have some internal detection for these situations, but it's primarily up to you to avoid them.
