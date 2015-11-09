@@ -15,7 +15,7 @@ order within DriverBody may change, causing an unexpected result. JasyncDriver d
 The simplest solution is to enforce a more direct rule: **Never access (read/write) any mutable variables except those in the
 method scope of DriverBody, or in the method scope of the parent method (since DriverBody is usually an anonymous class)**.
 If you need to access other variables create a AsyncTask/SyncTask to do so. In contrast to the rest of DriverBody.run(),
-AsyncTask/SyncTask objects that are execute within are each only executed once. After that, DriverBody receives a
+AsyncTask/SyncTask objects are executed only once per JasyncDriver.execute() call. After that, DriverBody receives a
 cached result instead.
 
 So, following this rule, here is an example of what not to do (see comments):
