@@ -14,9 +14,9 @@ public ExampleApp(WebServer webServer, UserInterface userInterface) {
 	this.userInterface = userInterface;
 }
 
-/* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
-
 public void onUserClick(Runnable onComplete) {
+	
+	/* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
 	
 	final AsyncTask<User,Permissions> readUserPermissions = new AsyncTask<User,Permissions>() {
 		public void run(final User user, final ResultHandler<Permissions> resultHandler) {
