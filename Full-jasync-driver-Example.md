@@ -2,44 +2,21 @@ Here is an example that includes all actions wrapped in AsyncTask/SyncTask objec
 followed by the conditional logic that drives the whole thing. Note that the conditional
 logic looks and feels like no asynchronous actions are involved.
 
+If you want to play with this example in a debugger, checkout the code and run the the info.ryankenney.jasync_driver.example.Demos.demo() method.
+
 ```java
-/* ===== Supporting types used by the example ===== */ 
-
-static interface User {
-	public String getName();
-}
-
-static class Permissions {
-	public List<String> permissions = new ArrayList<>();
-}
-
-static interface WebServer {
-	public void readUserPermissions(User  user, ReturnCallback<Permissions> permission);
-
-	public void storeValue(String value,  ReturnCallback<Status> returnCallback);
-}
-
-static interface UserInterface {
-	public void showError(String message);
-	public void promptForNewValue(ReturnCallback<String> returnCallback);
-}
-
-static interface ReturnCallback<R> {
-	public void handleResult(R result);
-}
-
-static enum Status {
-	OK,
-	FAILURE
-}
-
 WebServer webServer;
 UserInterface userInterface;
-User user;
+User user = new User("brad");
+
+public ExampleApp(WebServer webServer, UserInterface userInterface) {
+	this.webServer = webServer;
+	this.userInterface = userInterface;
+}
 
 /* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
 
-public void onUserClick() {
+public void onUserClick(Runnable onComplete) {
 	
 	final AsyncTask<User,Permissions> readUserPermissions = new AsyncTask<User,Permissions>() {
 		public void run(final User user, final ResultHandler<Permissions> resultHandler) {
@@ -53,7 +30,7 @@ public void onUserClick() {
 
 	final SyncTask<Permissions,Boolean> hasEditPermission = new SyncTask<Permissions,Boolean>() {
 		public Boolean run(Permissions permissions) {
-			return permissions.permissions.contains("edit");
+			return permissions.toString().contains("edit");
 		}
 	};
 
@@ -93,7 +70,10 @@ public void onUserClick() {
 
 	/* ===== The main driver logic ===== */ 
 	
-	final JasyncDriver driver = new JasyncDriver();
+	// ATTENTION: Familiarize yourself with the rules of DriverBody before
+	// editing this block. The DriverBody.body() is recursively executed,
+	// with the result of Task executions read from cache.
+	final JasyncDriver driver = new JasyncDriver(onComplete);
 	driver.execute(new DriverBody() {
 		public void run() {
 			Permissions permissions = driver.execute(readUserPermissions, user);
