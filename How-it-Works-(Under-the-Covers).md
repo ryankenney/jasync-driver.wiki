@@ -27,13 +27,24 @@ Here is a modified code example that includes logging to demonstration order of 
 > However, in this particular case we're using these log messages to demonstrate the actual exeuction order of things.
 
 ```java
-public void onUserClick() {
+WebServer webServer;
+UserInterface userInterface;
+User user = new User("brad");
+
+public ExampleAppWithLogging(WebServer webServer, UserInterface userInterface) {
+	this.webServer = webServer;
+	this.userInterface = userInterface;
+}
+
+/* ===== All actions wrapped in AsyncTask/SyncTask ===== */ 
+
+public void onUserClick(final Runnable onComplete) {
 	
 	final AsyncTask<User,Permissions> readUserPermissions = new AsyncTask<User,Permissions>() {
 		public void run(final User user, final ResultHandler<Permissions> resultHandler) {
+			System.out.println("== Executing [readUserPermissions] ==");
 			webServer.readUserPermissions(user, new ReturnCallback<Permissions> () {
 				public void handleResult(Permissions result) {
-					System.out.println("== Executing [readUserPermissions] ==");
 					resultHandler.reportComplete(result);
 				}
 			});
@@ -57,9 +68,9 @@ public void onUserClick() {
 
 	final AsyncTask<Void,String> promptUserForNewValue = new AsyncTask<Void,String>() {
 		public void run(final Void  arg, final ResultHandler<String> resultHandler) {
+			System.out.println("== Executing [promptUserForNewValue] ==");
 			userInterface.promptForNewValue(new ReturnCallback<String> () {
 				public void handleResult(String result) {
-					System.out.println("== Executing [promptUserForNewValue] ==");
 					resultHandler.reportComplete(result);
 				}
 			});
@@ -68,9 +79,9 @@ public void onUserClick() {
 
 	final AsyncTask<String,Status> updateStoredValue = new AsyncTask<String,Status>() {
 		public void run(final String value, final ResultHandler<Status> resultHandler) {
+			System.out.println("== Executing [updateStoredValue] ==");
 			webServer.storeValue(value, new ReturnCallback<Status> () {
 				public void handleResult(Status result) {
-					System.out.println("== Executing [updateStoredValue] ==");
 					resultHandler.reportComplete(result);
 				}
 			});
@@ -85,7 +96,12 @@ public void onUserClick() {
 		}
 	};
 
-	final JasyncDriver driver = new JasyncDriver();
+	/* ===== The main driver logic ===== */ 
+	
+	// ATTENTION: Familiarize yourself with the rules of DriverBody before
+	// editing this block. The DriverBody.body() is recursively executed repeatedly,
+	// with the result of Task executions read from cache.
+	final JasyncDriver driver = new JasyncDriver(onComplete);
 	driver.execute(new DriverBody() {
 		public void run() {
 			System.out.printf("Launching DriverBody%n");
@@ -113,20 +129,27 @@ And here's the resulting output of the sample code:
 ```
 Launching DriverBody
 == Executing [readUserPermissions] ==
+[WEB SERVER] Requesting User Permissions for: brad
+[WEB SERVER] Recieved User Permissions: view,edit
 Launching DriverBody
 Value of permissions: view,edit
 == Executing [hasEditPermission] ==
 Value of hasPermission: true
 == Executing [promptUserForNewValue] ==
+[UI] Ask User for New Value
+[UI] User Provided New Value: foobar
 Launching DriverBody
 Value of permissions: view,edit
 Value of hasPermission: true
 Value of userInput: foobar
 == Executing [updateStoredValue] ==
+[WEB SERVER] Requesting Store Value: foobar
+[WEB SERVER] Received Store Value Result: FAILURE
 Launching DriverBody
 Value of permissions: view,edit
 Value of hasPermission: true
 Value of userInput: foobar
 Value of storeStatus: FAILURE
 == Executing [notifyStoreError]  ==
+[UI] Notify User: Store action failed!
 ```
