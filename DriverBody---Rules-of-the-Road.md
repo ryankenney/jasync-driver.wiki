@@ -1,6 +1,6 @@
 Here are the two critical rules when implementing DriverBody:
 
-* [Wrap all reads/writes of non-local data in AsyncTasks/SyncTasks](#wrap-all-readswrites-of-non-local-data-in-asynctaskssynctasks)
+* [Ensure that DriverBody is stable as it is executed after each AsyncTask returns](#ensure-that-driverbody-is-stable-as-it-is-executed-after-each-asynctask-returns)
 * [Never use try/catch around AsyncTask/SyncTask executions within the JasyncDriver body
 ](#never-use-trycatch-around-asynctasksynctask-executions-within-the-jasyncdriver-body)
 
