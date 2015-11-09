@@ -153,5 +153,6 @@ Value of storeStatus: FAILURE
 == Executing [notifyStoreError]  ==
 [UI] Notify User: Store action failed!
 ```
+As you can see, the body of DriverBody was executed many times (thus the repeating "Value of" output), but the tasks were each executed once.
 
 If you want to play with this example in a debugger, checkout the code and see info.ryankenney.jasync_driver.example.Demos.demoWithLogging().
