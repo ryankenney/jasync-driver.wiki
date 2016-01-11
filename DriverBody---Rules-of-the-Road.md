@@ -4,7 +4,7 @@ Here are the two critical rules when implementing DriverBody:
 * [Never use try/catch around AsyncTask/SyncTask executions within the JasyncDriver body
 ](#never-use-trycatch-around-asynctasksynctask-executions-within-the-jasyncdriver-body)
 
-Ensure that DriverBody is stable as it is executed after each AsyncTask returns
+Ensure that DriverBody is stable as it is re-executed as each AsyncTask executes
 -------------------
 
 Behind the scenes, DriverBody.run() is executed several times for each execution of JasyncDriver.execute() (see [How it Works](How it Works (Under the Covers)) for more info).
