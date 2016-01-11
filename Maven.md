@@ -7,3 +7,5 @@ The module should be visible jCenter and Maven Central soon. Here is the appropr
 	<version>1.1</version>
 <dependency>
 ```
+
+You may also be able to download the jar file(s) from the github [releases](/ryankenney/jasync-driver/releases) page.
