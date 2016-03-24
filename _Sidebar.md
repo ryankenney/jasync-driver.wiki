@@ -1,5 +1,5 @@
 * [The Problem](The Problem)
-* [Full jasync-driver Example](Full jasync-driver Example)
+* [Full Example](Full jasync-driver Example)
 * [DriverBody - Rules of the Road](DriverBody - Rules of the Road)
 * [How it Works (Under the Covers)](How it Works (Under the Covers))
 * [FAQ](FAQ)
